@@ -1,9 +1,11 @@
+import os
 import faiss
 import pandas as pd
 import numpy as np
 from fastapi import FastAPI
 from pydantic import BaseModel
 from sentence_transformers import SentenceTransformer
+import uvicorn
 
 # ---------------- LOAD DATA ----------------
 df = pd.read_csv("shl_catalogue_final.csv")
@@ -53,3 +55,7 @@ def recommend(input: QueryInput):
 })
 
     return {"recommended_assessments": output}
+
+if __name__ == "__main__":
+    port = int(os.environ.get("PORT", 8000))
+    uvicorn.run("app:app", host="0.0.0.0", port=port)
